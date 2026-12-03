@@ -1,173 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0B1026">
-
-
-    <title>CODECODE | Learn Web Development</title>
-
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1026">
+  <title>CODECODE | Learn Web Development</title>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('codecode_theme');
+      const theme = saved ? JSON.parse(saved) : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+  <header>
+    <nav aria-label="Main Navigation">
+      <a href="index.html" class="brand">CODECODE</a>
+      <div class="nav-links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="app.html">Lessons</a>
+        <a href="playground.html">Playground</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="profile.html">Profile</a>
+      </div>
+    </nav>
+  </header>
 
-    <!-- HEADER AND NAVIGATION -->
-    <header>
-        <nav aria-label="Main Navigation">
+  <main>
+    <section id="hero-intro">
+      <div class="hero-badge-row">
+        <span class="tag">INTERACTIVE FRONTEND STUDIO</span>
+        <span id="nav-xp-pill" class="xp-pill">⚡ 0 XP · 0d streak</span>
+      </div>
+      <h1>Think it. <span>Code it.</span> Make it real.</h1>
+      <p>
+        Build your web-development skills one small win at a time.
+        Master HTML, CSS, and JavaScript through interactive lessons,
+        a live sandboxed playground with console debugging, and instant quizzes.
+      </p>
+      <div class="hero-actions">
+        <a href="app.html" class="btn-primary">Explore lessons →</a>
+        <a href="playground.html" class="btn-secondary">Open playground</a>
+      </div>
+    </section>
 
-            <a href="index.html" class="brand">
-                CODECODE
-            </a>
+    <section class="stats-strip" id="home-quick-stats" aria-live="polite"></section>
 
-            <div class="nav-links">
-                <a href="index.html" aria-current="page">Home</a>
-                <a href="app.html">Lessons</a>
-                <a href="playground.html">Playground</a>
-                <a href="quizzes.html">Quizzes</a>
-                <a href="profile.html">Profile</a>
-            </div>
+    <section class="learning-section" aria-labelledby="path-heading">
+      <p class="eyebrow">PICK YOUR NEXT STEP</p>
+      <h2 id="path-heading">Your learning space</h2>
+      <div class="feature-grid">
+        <a href="app.html" class="feature-card">
+          <span class="feature-icon" aria-hidden="true">📘</span>
+          <h2>Learning modules</h2>
+          <p>24 step-by-step lessons across HTML, CSS, and JavaScript with one-click playground launch.</p>
+        </a>
+        <a href="playground.html" class="feature-card">
+          <span class="feature-icon" aria-hidden="true">⌨️</span>
+          <h2>Code playground</h2>
+          <p>Write code with auto-run preview, mobile/desktop viewport testing, and a live JS console.</p>
+        </a>
+        <a href="quizzes.html" class="feature-card">
+          <span class="feature-icon" aria-hidden="true">🧠</span>
+          <h2>Quizzes & challenges</h2>
+          <p>Test your knowledge with instant answer explanations and XP rewards.</p>
+        </a>
+        <a href="profile.html" class="feature-card">
+          <span class="feature-icon" aria-hidden="true">🏆</span>
+          <h2>Your progress</h2>
+          <p>Track streaks, XP, completed lessons, quiz scores, and unlockable badges.</p>
+        </a>
+      </div>
+    </section>
 
-        </nav>
-    </header>
+    <section class="motivation-section">
+      <div>
+        <h2>Small steps. Real progress.</h2>
+        <p>
+          Start with one lesson, test what you learned in the playground,
+          and keep your daily coding streak alive.
+        </p>
+      </div>
+      <a href="app.html" class="btn-secondary">Continue learning →</a>
+    </section>
+  </main>
 
-    <!-- NAVIGATION ERROR MESSAGE -->
-    <div id="nav-error" role="alert" hidden></div>
-
-    <!-- MAIN CONTENT -->
-    <main>
-
-        <!-- HERO SECTION -->
-        <section id="hero-intro">
-
-            <p class="eyebrow">
-                YOUR FRONTEND JOURNEY STARTS HERE
-            </p>
-
-            <h1>
-                Think it. <span>Code it.</span> Make it real.
-            </h1>
-
-            <p>
-                Build your web-development skills one small win at a time.
-                Learn HTML, CSS, and JavaScript, experiment in the playground,
-                and watch your progress grow.
-            </p>
-
-            <div class="hero-actions">
-
-                <a href="app.html" class="btn-primary">
-                    Explore lessons →
-                </a>
-
-                <a href="playground.html" class="btn-secondary">
-                    Open playground
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- LEARNING SPACE SECTION -->
-        <section class="learning-section" aria-labelledby="path-heading">
-
-            <p class="eyebrow">
-                PICK YOUR NEXT STEP
-            </p>
-
-            <h2 id="path-heading">
-                Your learning space
-            </h2>
-
-            <div class="feature-grid">
-
-                <!-- LEARNING MODULES -->
-                <a href="app.html" class="feature-card">
-
-                    <span class="feature-icon" aria-hidden="true">
-                        📘
-                    </span>
-
-                    <h2>Learning modules</h2>
-
-                    <p>
-                        Explore HTML, CSS, and JavaScript topics
-                        at your own pace.
-                    </p>
-
-                </a>
-
-                <!-- CODE PLAYGROUND -->
-                <a href="playground.html" class="feature-card">
-
-                    <span class="feature-icon" aria-hidden="true">
-                        ⌨️
-                    </span>
-
-                    <h2>Code playground</h2>
-
-                    <p>
-                        Try an idea, run your code, and see your
-                        work come to life.
-                    </p>
-
-                </a>
-
-                <!-- QUIZZES -->
-                <a href="quizzes.html" class="feature-card">
-
-                    <span class="feature-icon" aria-hidden="true">
-                        🧠
-                    </span>
-
-                    <h2>Quizzes & challenges</h2>
-
-                    <p>
-                        Check what you know and practice solving
-                        coding problems.
-                    </p>
-
-                </a>
-
-                <!-- PROFILE -->
-                <a href="profile.html" class="feature-card">
-
-                    <span class="feature-icon" aria-hidden="true">
-                        🏆
-                    </span>
-
-                    <h2>Your progress</h2>
-
-                    <p>
-                        Look back at completed lessons, quiz scores,
-                        and badges.
-                    </p>
-
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- MOTIVATION SECTION -->
-        <section class="motivation-section">
-
-            <h2>Small steps. Real progress.</h2>
-
-            <p>
-                Start with one lesson, test what you learned,
-                and come back tomorrow for another challenge.
-                Every line of code is a step forward.
-            </p>
-
-        </section>
-
-    </main>
-
-    <!-- JAVASCRIPT -->
-    <script src="script.js" defer></script>
-
+  <script src="script.js" defer></script>
 </body>
 </html>
-```

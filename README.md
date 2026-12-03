@@ -22,7 +22,6 @@ CODECODE is a beginner-friendly, interactive frontend learning platform for stud
 
 ## Project files
 
-```text
 CODECODE/
 ├── index.html
 ├── app.html                 # Step-by-step learning modules
@@ -35,21 +34,16 @@ CODECODE/
 ├── acceptance-criteria.md
 ├── ai-log.md
 └── README.md
-```
 
 ## Progress and privacy
 
 This is a static frontend project. Lesson completion, latest quiz scores, and the learner display name are saved with browser `localStorage` on the current device/browser. Progress is not synchronized across devices and there is no server account or password system. The playground preview runs in a sandboxed iframe; it is intended for learning examples, not production hosting.
 
-## Run locally
-
-Keep all HTML files, `styles.css`, and `script.js` in the same folder, then open `index.html`. No package installation or build step is required.
-
 ## Team
 
-- **Amare Stoudemire J. Mapalo** — CODECODE App Developer
-- **Clint Stohj Fuentes** — CODECODE App Developer
+- Amare Stoudemire J. Mapalo — CODECODE App Developer
+- Clint Stohj Fuentes — CODECODE App Developer
 
-## Testing note
+## Live link
 
-Check the site in a current desktop and mobile browser. Verify that all three lesson paths load, examples run in the playground, quiz retakes update the latest saved score, and profile data remains after refreshing the same browser. Browser testing is still required before presenting this as a fully tested release.
+

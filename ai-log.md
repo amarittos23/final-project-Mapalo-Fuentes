@@ -113,7 +113,7 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:** I cleared localStorage and opened profile.html to verify "No badges have been earned yet." appeared (AC9.2), then completed a lesson and submitted a quiz before reopening profile.html to confirm the earned badges appeared in the Earned Badges section (AC9.1).
 - **What I learned:** I learned how to derive dynamic achievement badges from existing localStorage records without needing separate storage keys, and how to use Array.prototype.some() to check if any quiz score meets a threshold.
 
-## Entry 10: Nov 27, 2026
+## Entry 10: [11/27/2026]
 - **User story:** US1 — Explore the learning homepage; US2 — Move between learning areas; US8 — Choose a comfortable display mode.
 - **What I asked:** I asked ChatGPT to make CODECODE more interactive and visually engaging using `#0B1026`, `#1F4BFF`, `#00E5FF`, and `#F5F6FA`, and to revise the user stories, acceptance criteria, AI log, and README to reflect the improvements.
 - **What the AI suggested:** A shared visual design system, a stronger homepage with direct links to the main learning areas, responsive cards and controls, and a light/dark display-mode preference saved in the browser.
@@ -121,18 +121,10 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:** The files have been updated, but browser testing has not yet been completed. Before marking this entry as finished, open `index.html`, test the navigation and theme toggle on each page, reload to check theme persistence, and check the layout at desktop and mobile widths. Record the actual pass/fail results here after testing.
 - **What I learned:** A shared CSS variable system makes it easier to keep multiple pages visually consistent. Browser `localStorage` can remember a theme choice between pages, but it does not provide account-based or cross-device synchronization.
 
----
-
-## Entry 11 — Expanded learning modules and interactive student experience
-
-**Date:** November 28, 2026  
-**Request:** Expand the HTML, CSS, and JavaScript modules into complete beginner-friendly step-by-step learning paths; improve playground instructions and examples; add/update quizzes for all three subjects and ensure retakes update the latest result; and make the profile and overall website more interactive.
-
-**Changes prepared:**
-- Added eight structured introductory lessons for each of HTML, CSS, and JavaScript (24 lessons total). Each lesson includes an explanation, analogy, sample code, concept note, practice task, expected result, and completion tracking.
-- Rebuilt the playground with three language modes and three guided examples per language, plain-language instructions, run/reset/clear controls, and a sandboxed preview.
-- Added six-question knowledge checks for each language. Submission requires all questions to be answered, displays feedback and explanations, and saves one latest result per subject so retakes replace the previous result.
-- Reworked the profile into a learner dashboard with a display name, statistics, progress bar, completed lessons, latest quiz results, milestone achievements, next-step suggestion, JSON export, and progress reset confirmation.
-- Replaced the shared stylesheet with a responsive interface using the requested navy, electric blue, cyan, and soft-white palette.
-
-**Review and limitations:** This is a frontend-only learning project. Progress uses local browser storage and does not sync between devices. The code changes require manual browser testing across desktop/mobile sizes and all three browser preview modes before they can be described as fully tested. AI-generated code and lesson explanations should be reviewed by the project team and instructor for curriculum fit and correctness.
+## Entry 11: [12/03/2026]
+- **User story:** US8 — Display mode toggle; US9 — Live playground console, lesson-to-playground bridge, and gamified progress tracking.
+- **What I asked:** I asked to audit the existing CODECODE files, fix broken markup and encoding issues, wire up a working Light/Dark mode toggle, make the lessons and playground more interactive, and update the documentation to match.
+- **What the AI suggested:** Implementing a CSS custom-property theme system (`[data-theme="dark"]` and `[data-theme="light"]`) with system-preference fallback and zero-flash startup script; adding a `postMessage` virtual console drawer, auto-run toggle, `Ctrl+Enter`/`Tab` shortcuts, and Desktop/Mobile viewport switcher to the playground; bridging lessons directly to the playground via URL query parameters (`?lesson=`); adding XP, daily streak tracking, and an avatar selector on the profile; and fixing several existing bugs.
+- **What I changed or rejected, and why:** I accepted the unified CSS variables, theme toggle, console bridge, and bug fixes, and verified how `escapeHTML` handles special characters so the script parses cleanly in VS Code without syntax warnings.
+- **How I tested it:** Opened each page in the browser, toggled between Light and Dark mode, and refreshed to confirm persistence. Launched a lesson snippet directly into the playground, tested `console.log()` and runtime error reporting in the virtual console, submitted a quiz to confirm the answer explanation displays instead of `undefined`, and checked responsive wrapping on narrow widths.
+- **What I learned:** How to prevent theme flicker on page load with an inline `<head>` script, forward `console.log` and `window.onerror` events from a sandboxed `iframe` using `postMessage`.

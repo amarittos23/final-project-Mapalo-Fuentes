@@ -1,38 +1,40 @@
 # CODECODE Acceptance Criteria
 
-## AC1 — Learning paths
-- Given a student opens Lessons, when the page loads, then HTML, CSS, and JavaScript choices are visible.
-- Given a student selects a language, when its path opens, then eight lessons are listed for that language.
-- Given a student opens a lesson, then the page shows an explanation, analogy, code example, explanatory note, practice task, and expected result.
-- Given a student marks a lesson complete, then its completion state is saved and remains after refreshing the same browser.
+# Feature: Structured Learning & Interactive Practice
+## US1 — Learn a language step by step
+* AC1.1 - Given a student opens the learning paths section, When they select HTML, CSS, or JavaScript, Then the platform displays a sequential list of lessons arranged from beginner to advanced topics.
+* AC1.2 - Given a student opens any lesson, When they read the module, Then it includes a plain-language explanation, a code example, and a small task to complete before marking the lesson done.
 
-## AC2 — Guided playground
-- Given a student opens Playground, then HTML, CSS, and JavaScript tabs and a guided example selector are available.
-- Given a student selects a language, then the example selector displays examples for that language.
-- Given a student loads an example and selects Run, then the preview displays the resulting HTML/CSS/JavaScript behavior.
-- Given a student selects Reset example, then the editor returns to the selected example's original code.
-- Given a student clears the editor, then the editor and preview are cleared.
+## US2 — Understand each example
+* AC2.1 - Given a student views a lesson or playground sample, When the example loads, Then it displays formatted code alongside plain-language notes, a real-world analogy, and the expected output.
+* AC2.2 - Given a student reads the expected output, When they compare it with the code snippet, Then every key tag, property, or statement in the snippet is explained in the accompanying notes.
 
-## AC3 — Quizzes
-- Given a student opens Quizzes, then separate HTML, CSS, and JavaScript quiz cards are shown.
-- Given a student starts a quiz, then each question and its answer options are displayed.
-- Given a student submits with unanswered questions, then the page asks the student to answer the remaining questions.
-- Given a student submits all answers, then the score, correct answers, and explanations are displayed.
-- Given a student retakes a subject quiz, then the latest saved result for that subject is replaced rather than duplicated.
+## US3 — Practice in a guided playground
+* AC3.1 - Given a student navigates to the playground page, When they select an HTML, CSS, or JavaScript starter example, Then the editor populates with editable code for that language.
+* AC3.2 - Given a student modifies the code in the editor and clicks the run button, When the code executes, Then the live preview panel immediately renders the updated output without requiring external tools.
 
-## AC4 — Profile and progress
-- Given a student opens Profile, then the page shows lesson completion, latest quiz results, average latest quiz score, and overall progress.
-- Given the student completes a lesson or submits a quiz, then the corresponding profile information updates from saved browser data.
-- Given a student earns a milestone, then the matching achievement is displayed.
-- Given a student edits the display name, then the learner card displays the updated name after refresh.
-- Given a student downloads progress, then a JSON file containing the display name, completed lessons, and latest quiz results is created.
-- Given a student confirms reset, then locally saved lesson and quiz progress is cleared.
+# Feature: Knowledge Checks & Progress Tracking
+## US1 — Check my knowledge
+* AC1.1 - Given a student opens the quizzes page, When they choose HTML, CSS, or JavaScript, Then a subject-specific multiple-choice quiz loads.
+* AC1.2 - Given a student submits their quiz answers, **When** the results are graded, **Then** the platform displays their score along with feedback and explanations for both correct and incorrect answers.
 
-## AC5 — Accessibility and responsive behavior
-- Given the site is used on a narrow screen, then navigation, lesson lists, cards, and controls reflow without horizontal page overflow.
-- Given a student navigates with a keyboard, then interactive controls show a visible focus indicator.
-- Given a student prefers reduced motion, then nonessential transitions are minimized.
+## US2 — Keep quiz results current
+* AC2.1 - Given a student has previously completed a quiz for a subject, When they retake that same quiz and submit a new attempt, Then the newly earned score overwrites the previous score for that subject.
+* AC2.2 - Given a student retakes only one subject's quiz, When the score updates, Then saved quiz scores for the other subjects remain unchanged.
 
-## AC6 — Local data expectations
-- Given the student refreshes the same browser, then locally saved progress remains available.
-- Given the student uses another device or clears browser storage, then the site does not claim that progress is synchronized or recoverable from a server.
+## US3 — Track my learning progress
+* AC3.1 - Given a student visits their profile or dashboard, When the page loads, Then it displays a list of completed lessons, latest quiz scores per subject, an overall completion percentage bar, and unlocked achievement badges.
+* AC3.2 - Given a student completes a new lesson or passes a quiz, When they return to the progress view, Then the progress indicator and achievement statuses reflect the update immediately.
+
+# Feature: Learner Profile, Export & Responsive Access
+## US1 — Personalize and keep a copy of progress
+* AC1.1 - Given a student is on the profile page, When they enter and save a display name, Then that name appears on their learner profile and in exported reports.
+* AC1.2 - Given a student clicks the download progress report button, When the export triggers, Then a downloadable file containing their display name, completed lessons, quiz scores, and achievements is saved to their device.
+
+## US2 — Use the platform on different screens
+* AC2.1 - Given a student accesses CODECODE on a mobile, tablet, or desktop viewport, When the screen size changes, Then navigation menus, lesson cards, and the code playground adapt without horizontal overflow or overlapping controls.
+* AC2.2 - Given a student navigates using only a keyboard, When they press Tab, Enter, or arrow keys, Then all interactive buttons, inputs, tabs, and quiz options are reachable with visible focus indicators.
+
+## US3 — Persist learner progress across sessions
+* AC3.1 - Given a student updates their display name, completes lessons, or finishes a quiz, When they close or refresh the browser tab, Then all data is stored in browser storage (localStorage).
+* AC3.2 - Given a returning student reopens CODECODE on the same browser, When the application initializes, Then their saved display name, lesson checkmarks, quiz results, and achievements load automatically.

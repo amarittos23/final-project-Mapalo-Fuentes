@@ -1,23 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0B1026"><title>CODECODE | Learning Modules</title><link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1026">
+  <title>CODECODE | Learning Modules</title>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('codecode_theme');
+      const theme = saved ? JSON.parse(saved) : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><nav aria-label="Main Navigation"><a href="index.html" class="brand">CODECODE</a><a href="index.html">Home</a><a href="app.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a><a href="quizzes.html">Quizzes</a><a href="profile.html">Profile</a></nav></header>
-<main>
-  <section class="page-heading"><p class="eyebrow">LEARN AT YOUR OWN PACE</p><h1>Learning modules</h1><p>Start with the basics, follow each step, study the example, then try a quick knowledge check. Your completed lessons are saved on this browser.</p></section>
-  <section class="stats-strip" id="learning-overview" aria-live="polite"></section>
-  <div id="module-selector" class="module-selector" role="group" aria-label="Choose a learning path">
-    <button type="button" class="module-btn active" data-lang="html">🌐 HTML <small>Page structure</small></button>
-    <button type="button" class="module-btn" data-lang="css">🎨 CSS <small>Page design</small></button>
-    <button type="button" class="module-btn" data-lang="javascript">⚡ JavaScript <small>Page behavior</small></button>
-  </div>
-  <section class="module-layout">
-    <aside class="lesson-sidebar"><h2 id="path-title">HTML learning path</h2><p class="muted">Work through the lessons in order or revisit any topic.</p><div id="lesson-list" class="lesson-list"></div></aside>
-    <article id="lesson-detail" class="lesson-detail" aria-live="polite"><p>Select a lesson to begin.</p></article>
-  </section>
-</main>
-<script src="script.js"></script>
-</body></html>
+  <header>
+    <nav aria-label="Main Navigation">
+      <a href="index.html" class="brand">CODECODE</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="app.html" aria-current="page">Lessons</a>
+        <a href="playground.html">Playground</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="profile.html">Profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-heading">
+      <p class="eyebrow">LEARN AT YOUR OWN PACE</p>
+      <h1>Learning modules</h1>
+      <p>Start with the basics, study the example, launch it directly in the playground, and track your completion on this browser.</p>
+    </section>
+
+    <section class="stats-strip" id="learning-overview" aria-live="polite"></section>
+
+    <div id="module-selector" class="module-selector" role="group" aria-label="Choose a learning path">
+      <button type="button" class="module-btn active" data-lang="html">🌐 HTML <small>Page structure · 8 lessons</small></button>
+      <button type="button" class="module-btn" data-lang="css">🎨 CSS <small>Page design · 8 lessons</small></button>
+      <button type="button" class="module-btn" data-lang="javascript">⚡ JavaScript <small>Page behavior · 8 lessons</small></button>
+    </div>
+
+    <section class="module-layout">
+      <aside class="lesson-sidebar">
+        <div class="sidebar-header">
+          <h2 id="path-title">HTML learning path</h2>
+          <span id="path-progress-pill" class="tag">0/8</span>
+        </div>
+        <p class="muted">Work through the lessons in order or revisit any topic.</p>
+        <div id="lesson-list" class="lesson-list"></div>
+      </aside>
+      <article id="lesson-detail" class="lesson-detail" aria-live="polite">
+        <p>Select a lesson to begin.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
