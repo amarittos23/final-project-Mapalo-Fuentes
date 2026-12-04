@@ -513,7 +513,16 @@ const quizBank = {
       ['Which attribute gives an image its source file?', ['href', 'alt', 'src', 'class'], 2, 'The src attribute points to the image file.'],
       ['Which element creates a hyperlink?', ['<a>', '<link>', '<button>', '<nav>'], 0, 'The a element creates a hyperlink using href.'],
       ['Where does visible page content usually go?', ['<head>', '<meta>', '<body>', '<title>'], 2, 'The body contains the content displayed in the browser.'],
-      ['Which element creates a bullet list?', ['<ol>', '<ul>', '<li>', '<list>'], 1, 'ul creates an unordered, bulleted list.']
+      ['Which element creates a bullet list?', ['<ol>', '<ul>', '<li>', '<list>'], 1, 'ul creates an unordered, bulleted list.'],
+      ['Which attribute provides alternative text if an image fails to load?', ['title', 'src', 'alt', 'caption'], 2, 'The alt attribute describes the image for screen readers and broken links.'],
+      ['Which element defines a single table row?', ['<td>', '<tr>', '<th>', '<table>'], 1, 'tr stands for table row and holds table data or header cells.'],
+      ['Which tag creates a line break without starting a new paragraph?', ['<hr>', '<break>', '<lb>', '<br>'], 3, 'The br element inserts a single line break.'],
+      ['Which input type masks characters for sensitive entries?', ['type="secret"', 'type="hidden"', 'type="password"', 'type="mask"'], 2, 'type="password" hides typed characters from view.'],
+      ['Which semantic tag represents self-contained content like a blog post?', ['<section>', '<article>', '<aside>', '<div>'], 1, 'article represents independent, self-contained content.'],
+      ['What does the <!DOCTYPE html> declaration do?', ['Links an external stylesheet', 'Tells the browser to use HTML5 standards', 'Creates the root element', 'Adds metadata for search engines'], 1, 'It instructs the browser to render the document in standards mode using HTML5.'],
+      ['Which attribute opens a hyperlink in a new browser tab or window?', ['target="_new"', 'open="tab"', 'target="_blank"', 'rel="external"'], 2, 'target="_blank" opens the linked document in a new browsing context.'],
+      ['Which tag is used to define an individual item inside a list?', ['<item>', '<li>', '<ul>', '<dd>'], 1, 'li defines a list item inside ul, ol, or menu elements.'],
+      ['Which element is used to group form controls and labels together?', ['<fieldset>', '<formgroup>', '<section>', '<label>'], 0, 'fieldset groups related elements within a form and draws a box around them.']
     ]
   },
   css: {
@@ -524,10 +533,19 @@ const quizBank = {
       ['Which property changes text color?', ['background', 'font-style', 'color', 'text-size'], 2, 'The color property sets the foreground text color.'],
       ['What does padding control?', ['Space inside an element border', 'Space outside an element', 'Text spelling', 'Page title'], 0, 'Padding is the space between content and border.'],
       ['Which layout system is useful for rows and columns?', ['Alert', 'CSS Grid', 'Prompt', 'Console'], 1, 'CSS Grid is designed for two-dimensional row and column layouts.'],
-      ['Which rule applies styles at a screen-width condition?', ['@media', '@screen', '@width', '@responsive'], 0, 'A media query applies styles based on device or viewport conditions.']
+      ['Which rule applies styles at a screen-width condition?', ['@media', '@screen', '@width', '@responsive'], 0, 'A media query applies styles based on device or viewport conditions.'],
+      ['Which selector targets an element with the unique id header?', ['.header', '*header', '#header', '&header'], 2, 'An ID selector begins with a hash symbol (#).'],
+      ['Which property creates space outside an element border?', ['padding', 'margin', 'gap', 'spacing'], 1, 'Margin clears an area outside the border of an element.'],
+      ['Which display value turns a container into a one-dimensional flexible box layout?', ['display: block', 'display: inline', 'display: flex', 'display: float'], 2, 'Flexbox arranges items in a single row or column.'],
+      ['Which property makes text bold?', ['font-style', 'text-decoration', 'font-weight', 'font-variant'], 2, 'font-weight controls the thickness or boldness of the font.'],
+      ['Which unit is relative to the root element font size?', ['em', 'px', 'rem', '%'], 2, 'rem stands for root em and scales relative to the html element font size.'],
+      ['Which pseudo-class applies styles when a user points at an element with a cursor?', [':focus', ':active', ':hover', ':visited'], 2, ':hover triggers when the user interacts with an element using a pointing device.'],
+      ['Which property controls the stacking order of positioned elements?', ['order', 'z-index', 'layer', 'elevation'], 1, 'z-index specifies the stack order along the z-axis for positioned elements.'],
+      ['Which value of box-sizing includes padding and border in the element total width and height?', ['content-box', 'padding-box', 'border-box', 'margin-box'], 2, 'border-box prevents padding and borders from increasing the specified width and height.'],
+      ['Which property rounds the corners of an element border?', ['corner-radius', 'border-curve', 'border-radius', 'box-round'], 2, 'border-radius defines the radius of the element corners.']
     ]
   },
-  javascript: {
+ javascript: {
     title: 'JavaScript Knowledge Check',
     questions: [
       ['What is JavaScript commonly used for on webpages?', ['Adding interactivity', 'Writing image files', 'Replacing HTML entirely', 'Changing monitor brightness'], 0, 'JavaScript can respond to events and update page content.'],
@@ -535,7 +553,16 @@ const quizBank = {
       ['Which operator checks strict equality?', ['=', '==', '===', '=>'], 2, '=== compares values without type coercion.'],
       ['What does a function help you do?', ['Repeat or reuse a block of instructions', 'Style a heading', 'Create an image file', 'Open a browser tab automatically'], 0, 'Functions group reusable instructions.'],
       ['Which method listens for a click event?', ['querySelector', 'addEventListener', 'textContent', 'getItem'], 1, 'addEventListener attaches a handler for an event.'],
-      ['Which array index is the first item?', ['1', '-1', '0', '2'], 2, 'JavaScript arrays use zero-based indexing.']
+      ['Which array index is the first item?', ['1', '-1', '0', '2'], 2, 'JavaScript arrays use zero-based indexing.'],
+      ['Which method selects the first element matching a CSS selector?', ['getElementById', 'querySelector', 'querySelectorAll', 'findElement'], 1, 'querySelector returns the first Element within the document that matches the specified selector.'],
+      ['Which array method adds one or more elements to the end of an array?', ['pop()', 'shift()', 'push()', 'unshift()'], 2, 'push() appends new items to the end of an array and returns the new length.'],
+      ['What does JSON.parse() do?', ['Converts a JavaScript object into a JSON string', 'Converts a JSON string into a JavaScript object', 'Validates HTML syntax', 'Sorts an array alphabetically'], 1, 'JSON.parse() parses a JSON string and constructs the JavaScript value or object described by it.'],
+      ['Which statement stops the execution of a loop immediately?', ['continue', 'return', 'break', 'exit'], 2, 'The break statement terminates the current loop or switch statement.'],
+      ['What is the result of typeof [] in JavaScript?', ['"array"', '"list"', '"object"', '"undefined"'], 2, 'In JavaScript, arrays are specialized objects, so typeof returns "object".'],
+      ['Which symbol is used to write a single-line comment in JavaScript?', ['<!--', '/*', '//', '#'], 2, 'Double slashes (//) comment out everything to the end of that line.'],
+      ['Which keyword allows an asynchronous function to pause until a Promise settles?', ['defer', 'wait', 'await', 'pause'], 2, 'The await operator pauses async function execution until a Promise is fulfilled or rejected.'],
+      ['Which method creates a new array populated with the results of calling a function on every element?', ['forEach()', 'filter()', 'map()', 'reduce()'], 2, 'map() transforms each element and returns a new array of the same length.'],
+      ['Which template literal syntax embeds an expression inside a string?', ['#{expression}', '${expression}', '%{expression}', '@{expression}'], 1, 'Backtick strings use ${} to interpolate variables and expressions.']
     ]
   }
 };
