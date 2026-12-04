@@ -11,33 +11,26 @@ CODECODE is a beginner-friendly, interactive frontend learning platform for stud
 - **Interactive profile:** Set a display name, view lesson and quiz statistics, track overall progress, earn milestone achievements, see a suggested next step, download a JSON progress report, or reset local progress.
 - **Responsive design:** Uses the requested palette: `#0B1026`, `#1F4BFF`, `#00E5FF`, and `#F5F6FA`.
 
-## How students can use it
+## Target Users
 
-1. Open `index.html` in a modern browser.
-2. Select **Lessons** and choose HTML, CSS, or JavaScript.
-3. Read the explanation and analogy, inspect the example, and try the task in the Playground.
-4. Mark the lesson complete when finished.
-5. Open **Quizzes**, answer all questions in a language quiz, and submit to save the latest score.
-6. Visit **Profile** to review progress and achievements.
+first-year BSIT students who struggle with basic programming—especially those with no prior coding background or those who came from non-ICT Senior High School strands (such as HUMSS, ABM, STEM, or GAS) and are encountering programming for the first time. The platform helps them adjust to IT coursework without feeling left behind by replacing complex software setups and heavy technical jargon with simple analogies, a ready-to-use browser playground, and instant-feedback quizzes.
 
-## Project files
+## Solutions
 
-CODECODE/
-├── index.html
-├── app.html                 # Step-by-step learning modules
-├── playground.html          # Guided HTML/CSS/JavaScript editor and preview
-├── quizzes.html             # Three subject quizzes
-├── profile.html             # Progress dashboard and achievements
-├── styles.css               # Shared responsive design system
-├── script.js                # Lessons, editor, quizzes, and progress logic
-├── user-story.md
-├── acceptance-criteria.md
-├── ai-log.md
-└── README.md
+CODECODE solves the core struggles of first-year BSIT students—especially those from non-ICT Senior High School strands who are learning basic programming for the first time—by replacing intimidating technical jargon with 24 plain-language, analogy-driven lessons across HTML, CSS, and JavaScript. To eliminate software installation and environment setup errors, the platform provides a zero-setup browser playground with ready-to-run starter examples, a sandboxed live preview, and a one-click reset button so beginners can safely practice without fear of breaking their code.
 
-## Progress and privacy
+## Main Features
 
-This is a static frontend project. Lesson completion, latest quiz scores, and the learner display name are saved with browser `localStorage` on the current device/browser. Progress is not synchronized across devices and there is no server account or password system. The playground preview runs in a sandboxed iframe; it is intended for learning examples, not production hosting.
+CODECODE features 24 step-by-step lessons divided equally across HTML, CSS, and JavaScript, designed to help beginners and students from non-ICT Senior High School strands grasp basic programming through plain-language explanations, everyday analogies, annotated code samples, and guided mini-tasks with expected results. To eliminate technical setup barriers, the platform includes a zero-setup, browser-based coding playground with three ready-to-run starter examples per language, a one-click reset button, and a sandboxed live preview so students can safely practice and see their code work in real time.
+
+## Pages
+
+  - ## Homepage : (index.html): Introduces the platform ("Learn the web. Write the code. See your progress."), outlines the learning workflow, and provides direct navigation to the lessons, playground, quizzes, and learner     profile.
+
+  - ## App page : (app.html, playground.html, & quizzes.html): Delivers the core interactive learning experience—featuring 24 step-by-step lessons with real-world analogies (app.html), a browser-based live code editor with     starter examples and a sandboxed preview (playground.html), and subject-specific knowledge checks with instant answer explanations (quizzes.html).
+
+  - ## Cart or Subscription page: (Not Applicable — Replaced by Free Local Access & profile.html): CODECODE does not include a shopping cart, paywall, or paid subscription system because it is built as a 100% free, static      educational tool. Instead of account sign-ups or billing plans, student access and progress are managed locally via browser localStorage on the Profile Page (profile.html), where learners can track completed lessons,       view quiz scores, earn milestone achievements, and export a downloadable JSON progress report.
+
 
 ## Team
 
