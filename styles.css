@@ -1526,3 +1526,146 @@ main {
         animation: none !important;
     }
 }
+/* Append to the end of styles.css */
+.user-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(31, 75, 255, 0.25);
+    color: #ffffff;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    font-weight: 750;
+    max-width: 175px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.user-switch-btn:hover {
+    background: rgba(0, 229, 255, 0.22);
+    border-color: var(--cyan);
+    transform: translateY(-1px);
+}
+
+.profile-hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* USER SWITCHER MODAL */
+.user-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5, 10, 28, 0.72);
+    backdrop-filter: blur(6px);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.user-modal {
+    width: min(460px, 100%);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-accent);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.user-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.user-modal-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--heading);
+}
+
+.user-modal-list {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 18px;
+    max-height: 210px;
+    overflow-y: auto;
+}
+
+.user-account-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    text-align: left;
+    color: var(--ink);
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.user-account-row:hover {
+    border-color: var(--blue);
+    background: var(--surface-tint);
+}
+
+.user-account-row.active {
+    border-color: var(--cyan);
+    background: var(--surface-tint);
+}
+
+.user-account-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-account-avatar {
+    font-size: 1.45rem;
+}
+
+.user-account-meta small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.user-new-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.user-new-form input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink);
+}
+
+@media (max-width: 600px) {
+    .profile-hero-actions {
+        width: 100%;
+    }
+
+    .profile-hero-actions button {
+        flex: 1;
+    }
+
+    .user-new-form {
+        flex-direction: column;
+    }
+}

@@ -21,7 +21,7 @@
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="app.html">Lessons</a>
-        <a href="playground.html">Playground</a>
+        <a href="playground.html">Hands-on</a>
         <a href="quizzes.html">Quizzes</a>
         <a href="profile.html" aria-current="page">Profile</a>
       </div>
@@ -32,7 +32,7 @@
     <section class="page-heading">
       <p class="eyebrow">YOUR CODING JOURNEY</p>
       <h1>Student profile</h1>
-      <p>See what you have learned, celebrate your milestones, and choose your next step.</p>
+      <p>See what you have learned, switch learners, celebrate your milestones, and choose your next step.</p>
     </section>
 
     <section class="profile-hero">
@@ -45,7 +45,10 @@
         <h2 id="profile-name-display">CODECODE Learner</h2>
         <p id="profile-motto">Every expert started as a beginner.</p>
       </div>
-      <button type="button" class="btn-secondary" id="edit-name-btn">✏️ Edit display name</button>
+      <div class="profile-hero-actions">
+        <button type="button" class="btn-secondary" id="edit-name-btn">✏️ Edit name</button>
+        <button type="button" class="btn-primary" id="switch-user-btn">👤 Switch learner</button>
+      </div>
     </section>
 
     <section id="profile-stats" class="profile-stats" aria-live="polite"></section>
@@ -86,7 +89,7 @@
     <section class="profile-card profile-tools">
       <div>
         <h2>Progress controls</h2>
-        <p class="muted">Your progress is saved locally in this browser. Download a JSON backup or reset your data.</p>
+        <p class="muted">Each learner's progress is saved separately in this browser. Download a JSON backup or reset your data.</p>
       </div>
       <div class="editor-actions">
         <button type="button" class="btn-secondary" id="export-progress-btn">⬇ Download progress</button>

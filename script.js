@@ -1,10 +1,12 @@
 const STORE = {
-  lessons: "codecode_completed_lessons",
-  scores: "codecode_quiz_scores",
-  name: "codecode_student_name",
+  users: "codecode_users",
+  activeUser: "codecode_active_user",
   theme: "codecode_theme",
-  avatar: "codecode_avatar",
-  streak: "codecode_streak",
+  legacyLessons: "codecode_completed_lessons",
+  legacyScores: "codecode_quiz_scores",
+  legacyName: "codecode_student_name",
+  legacyAvatar: "codecode_avatar",
+  legacyStreak: "codecode_streak",
 };
 
 const read = (key, fallback) => {
@@ -25,20 +27,113 @@ const write = (key, value) => {
   }
 };
 
-const completedLessons = () => read(STORE.lessons, []);
-const quizScores = () => read(STORE.scores, []);
+function createUserRecord(id, name) {
+  return {
+    id,
+    name: name || "CODECODE Learner",
+    avatar: "🚀",
+    lessons: [],
+    scores: [],
+    streak: { count: 0, lastDate: null },
+    createdAt: new Date().toISOString(),
+  };
+}
+
+function ensureUserStore() {
+  let users = read(STORE.users, null);
+  let activeId = read(STORE.activeUser, null);
+
+  if (!users || typeof users !== "object" || Object.keys(users).length === 0) {
+    const defaultId = "user_default";
+    const migrated = createUserRecord(
+      defaultId,
+      read(STORE.legacyName, "CODECODE Learner"),
+    );
+    migrated.avatar = read(STORE.legacyAvatar, "🚀");
+    migrated.lessons = read(STORE.legacyLessons, []);
+    migrated.scores = read(STORE.legacyScores, []);
+    migrated.streak = read(STORE.legacyStreak, { count: 0, lastDate: null });
+
+    users = { [defaultId]: migrated };
+    write(STORE.users, users);
+    write(STORE.activeUser, defaultId);
+    return { users, activeId: defaultId };
+  }
+
+  if (!activeId || !users[activeId]) {
+    activeId = Object.keys(users)[0];
+    write(STORE.activeUser, activeId);
+  }
+
+  return { users, activeId };
+}
+
+function getAllUsers() {
+  return ensureUserStore().users;
+}
+
+function getActiveUser() {
+  const { users, activeId } = ensureUserStore();
+  return users[activeId];
+}
+
+function updateActiveUser(updater) {
+  const { users, activeId } = ensureUserStore();
+  const current = users[activeId];
+  updater(current);
+  users[activeId] = current;
+  write(STORE.users, users);
+  return current;
+}
+
+function switchToUser(userId) {
+  const users = getAllUsers();
+  if (!users[userId]) return;
+  write(STORE.activeUser, userId);
+  updateDailyStreak();
+  refreshAllViews();
+  showToast(`👋 Switched learner to ${users[userId].name}`);
+}
+
+function registerAndSwitchUser(rawName) {
+  const cleanName = String(rawName || "").trim().slice(0, 32);
+  if (!cleanName) return null;
+  const users = getAllUsers();
+
+  // Check if user with same name already exists (case-insensitive)
+  const existing = Object.values(users).find(
+    (u) => u.name.toLowerCase() === cleanName.toLowerCase(),
+  );
+  if (existing) {
+    switchToUser(existing.id);
+    return existing;
+  }
+
+  const newId = "user_" + Date.now();
+  const newUser = createUserRecord(newId, cleanName);
+  users[newId] = newUser;
+  write(STORE.users, users);
+  write(STORE.activeUser, newId);
+  updateDailyStreak();
+  refreshAllViews();
+  showToast(`🎉 Welcome, ${cleanName}! New learner session started.`);
+  return newUser;
+}
+
+const completedLessons = () => getActiveUser().lessons || [];
+const quizScores = () => getActiveUser().scores || [];
+
 const escapeHTML = (value) =>
   String(value).replace(/[&<>"']/g, (char) => {
     const map = {
-      "&": "\u0026amp;",
-      "<": "\u0026lt;",
-      ">": "\u0026gt;",
-      '"': "\u0026quot;",
-      "'": "\u0026#39;",
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
     };
     return map[char];
   });
-
 function getPreferredTheme() {
   const saved = read(STORE.theme, null);
   if (saved === "light" || saved === "dark") return saved;
@@ -67,12 +162,102 @@ function applyTheme(theme) {
   }
 }
 
+function updateNavUserPill() {
+  const userBtn = document.getElementById("nav-user-btn");
+  if (!userBtn) return;
+  const user = getActiveUser();
+  userBtn.innerHTML = `${escapeHTML(user.avatar)} <span>${escapeHTML(user.name)}</span>`;
+  userBtn.title = `Active learner: ${user.name} (Click to switch user)`;
+}
+
+function openUserSwitcherModal() {
+  const existingModal = document.querySelector(".user-modal-backdrop");
+  if (existingModal) existingModal.remove();
+
+  const users = Object.values(getAllUsers());
+  const active = getActiveUser();
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "user-modal-backdrop";
+  backdrop.setAttribute("role", "dialog");
+  backdrop.setAttribute("aria-modal", "true");
+  backdrop.setAttribute("aria-labelledby", "user-modal-title");
+
+  const accountRowsHTML = users
+    .map((u) => {
+      const isCurrent = u.id === active.id;
+      const doneCount = (u.lessons || []).length;
+      const quizCount = (u.scores || []).length;
+      return `
+        <button type="button" class="user-account-row ${isCurrent ? "active" : ""}" data-user-id="${escapeHTML(u.id)}">
+          <div class="user-account-info">
+            <span class="user-account-avatar">${escapeHTML(u.avatar)}</span>
+            <div class="user-account-meta">
+              <strong>${escapeHTML(u.name)}</strong>
+              <small>${doneCount} lessons · ${quizCount} quizzes</small>
+            </div>
+          </div>
+          <span class="tag">${isCurrent ? "ACTIVE" : "SWITCH"}</span>
+        </button>
+      `;
+    })
+    .join("");
+
+  backdrop.innerHTML = `
+    <div class="user-modal">
+      <div class="user-modal-header">
+        <h2 id="user-modal-title">Switch or enter learner</h2>
+        <button type="button" class="btn-ghost" id="close-user-modal" aria-label="Close modal">✕</button>
+      </div>
+      <p class="muted">Select an existing learner or enter a new name to start a fresh progress session.</p>
+      <div class="user-modal-list">${accountRowsHTML}</div>
+      <form id="new-user-form" class="user-new-form">
+        <input type="text" id="new-user-input" placeholder="Enter new learner name..." maxlength="32" required>
+        <button type="submit" class="btn-primary">Enter →</button>
+      </form>
+    </div>
+  `;
+
+  document.body.appendChild(backdrop);
+
+  const closeModal = () => backdrop.remove();
+  backdrop
+    .querySelector("#close-user-modal")
+    .addEventListener("click", closeModal);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  backdrop.querySelectorAll(".user-account-row").forEach((row) => {
+    row.addEventListener("click", () => {
+      switchToUser(row.dataset.userId);
+      closeModal();
+    });
+  });
+
+  const input = backdrop.querySelector("#new-user-input");
+  input.focus();
+
+  backdrop.querySelector("#new-user-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (registerAndSwitchUser(input.value)) {
+      closeModal();
+    }
+  });
+}
+
 function mountNavbarControls() {
   const nav = document.querySelector("header nav");
   if (!nav || document.getElementById("theme-toggle-btn")) return;
 
   const controls = document.createElement("div");
   controls.className = "nav-controls";
+
+  const userBtn = document.createElement("button");
+  userBtn.type = "button";
+  userBtn.id = "nav-user-btn";
+  userBtn.className = "user-switch-btn";
+  userBtn.addEventListener("click", openUserSwitcherModal);
 
   const themeBtn = document.createElement("button");
   themeBtn.type = "button";
@@ -86,19 +271,24 @@ function mountNavbarControls() {
     applyTheme(next);
   });
 
+  controls.appendChild(userBtn);
   controls.appendChild(themeBtn);
   nav.appendChild(controls);
+  updateNavUserPill();
   applyTheme(getPreferredTheme());
 }
 
 function updateDailyStreak() {
   const today = new Date().toISOString().slice(0, 10);
-  const data = read(STORE.streak, { count: 0, lastDate: null });
+  const user = getActiveUser();
+  const data = user.streak || { count: 0, lastDate: null };
   if (data.lastDate === today) return data.count;
 
   const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   const nextCount = data.lastDate === yesterday ? data.count + 1 : 1;
-  write(STORE.streak, { count: nextCount, lastDate: today });
+  updateActiveUser((u) => {
+    u.streak = { count: nextCount, lastDate: today };
+  });
   return nextCount;
 }
 
@@ -314,7 +504,7 @@ const lessonData = {
       "HTML builds the page, CSS styles it, and JavaScript makes it respond.",
       'const message = "Hello, learner!";\nconsole.log(message);',
       "The const keyword creates a variable binding that should not be reassigned. console.log displays a value in the browser developer console.",
-      "Change the message text and run the example in the playground.",
+      "Change the message text and run the example in Hands-on.",
       "The console displays your updated message.",
     ],
     [
@@ -415,7 +605,6 @@ function renderHomeStats() {
     <div class="mini-stat"><strong>${streak} day${streak === 1 ? "" : "s"}</strong><span>Active study streak</span></div>
   `;
 }
-renderHomeStats();
 
 function renderLearningOverview() {
   const el = document.getElementById("learning-overview");
@@ -430,6 +619,8 @@ function renderLearningOverview() {
 }
 
 let selectedLanguage = "html";
+let selectedLessonId = null;
+
 function showModules(language, lessonId) {
   selectedLanguage = language;
   document
@@ -448,20 +639,21 @@ function showModules(language, lessonId) {
   if (pathProgressPill)
     pathProgressPill.textContent = `${pathCompletedCount}/${lessons.length}`;
 
+  const activeId = lessonId || lessons[0][0];
+  selectedLessonId = activeId;
+
   list.innerHTML = "";
   lessons.forEach((lesson, index) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className =
-      "lesson-nav-item" +
-      (lesson[0] === (lessonId || lessons[0][0]) ? " active" : "");
+      "lesson-nav-item" + (lesson[0] === activeId ? " active" : "");
     b.innerHTML = `<span class="lesson-number">${String(index + 1).padStart(2, "0")}</span><span>${escapeHTML(lesson[1])}</span><span class="lesson-check">${done.includes(lesson[0]) ? "✓" : "○"}</span>`;
     b.addEventListener("click", () => showModules(language, lesson[0]));
     list.appendChild(b);
   });
 
-  const lesson =
-    lessons.find((x) => x[0] === (lessonId || lessons[0][0])) || lessons[0];
+  const lesson = lessons.find((x) => x[0] === activeId) || lessons[0];
   const isDone = done.includes(lesson[0]);
 
   detail.innerHTML = `
@@ -481,13 +673,13 @@ function showModules(language, lessonId) {
     </div>
     <div class="lesson-section">
       <h3>2. Study the example</h3>
-      <p>Read the code slowly or load it straight into the playground to experiment.</p>
+      <p>Read the code slowly or load it straight into Hands-on to experiment.</p>
       <div class="code-wrapper">
         <button type="button" class="copy-code-btn" id="copy-lesson-code">📋 Copy code</button>
         <pre class="code-sample"><code>${escapeHTML(lesson[5])}</code></pre>
       </div>
       <p class="explanation-note">${escapeHTML(lesson[6])}</p>
-      <a class="btn-secondary" href="playground.html?lesson=${encodeURIComponent(lesson[0])}">⚡ Launch in playground →</a>
+      <a class="btn-secondary" href="playground.html?lesson=${encodeURIComponent(lesson[0])}">⚡ Launch in Hands-on →</a>
     </div>
     <div class="lesson-section practice-box">
       <h3>3. Your turn</h3>
@@ -513,13 +705,13 @@ function showModules(language, lessonId) {
   document
     .getElementById("complete-lesson-btn")
     .addEventListener("click", () => {
-      const updated = completedLessons();
-      if (!updated.includes(lesson[0])) {
-        updated.push(lesson[0]);
-        write(STORE.lessons, updated);
-        updateDailyStreak();
-        showToast(`🎉 Lesson completed! +50 XP earned.`);
-      }
+      updateActiveUser((u) => {
+        if (!u.lessons.includes(lesson[0])) {
+          u.lessons.push(lesson[0]);
+        }
+      });
+      updateDailyStreak();
+      showToast(`🎉 Lesson completed! +50 XP earned.`);
       showModules(language, lesson[0]);
       renderLearningOverview();
     });
@@ -535,10 +727,6 @@ document
   .forEach((b) =>
     b.addEventListener("click", () => showModules(b.dataset.lang)),
   );
-if (document.getElementById("lesson-list")) {
-  showModules("html");
-  renderLearningOverview();
-}
 
 const playgroundExamples = {
   html: [
@@ -579,7 +767,7 @@ const playgroundExamples = {
     {
       name: "Starter message & console",
       help: "JavaScript reacts to clicks and logs messages to the console below.",
-      code: '<h2 id="message">Ready to learn?</h2>\n<button id="changeBtn">Click me</button>\n<script>\n  console.log("Playground script initialized!");\n  document.querySelector("#changeBtn").addEventListener("click", () => {\n    document.querySelector("#message").textContent = "Great work! You ran JavaScript.";\n    console.log("Button was clicked!");\n  });\n<\/script>',
+      code: '<h2 id="message">Ready to learn?</h2>\n<button id="changeBtn">Click me</button>\n<script>\n  console.log("Hands-on script initialized!");\n  document.querySelector("#changeBtn").addEventListener("click", () => {\n    document.querySelector("#message").textContent = "Great work! You ran JavaScript.";\n    console.log("Button was clicked!");\n  });\n<\/script>',
     },
     {
       name: "Simple counter",
@@ -836,7 +1024,11 @@ const quizBank = {
       ['Which attribute gives an image its source file?', ['href', 'alt', 'src', 'class'], 2, 'The src attribute points to the image file.'],
       ['Which element creates a hyperlink?', ['<a>', '<link>', '<button>', '<nav>'], 0, 'The a element creates a hyperlink using href.'],
       ['Where does visible page content usually go?', ['<head>', '<meta>', '<body>', '<title>'], 2, 'The body contains the content displayed in the browser.'],
-      ['Which element creates a bullet list?', ['<ol>', '<ul>', '<li>', '<list>'], 1, 'ul creates an unordered, bulleted list.']
+      ['Which element creates a bullet list?', ['<ol>', '<ul>', '<li>', '<list>'], 1, 'ul creates an unordered, bulleted list.'],
+      ['Which attribute provides descriptive text when an image cannot be viewed?', ['title', 'alt', 'name', 'caption'], 1, 'The alt attribute describes an image for screen readers and when images fail to load.'],
+      ['Which semantic tag wraps the primary navigation links of a site?', ['<nav>', '<aside>', '<footer>', '<section>'], 0, 'The <nav> element defines a block of major navigation links.'],
+      ['Which input type automatically checks for an email format?', ['type="text"', 'type="mail"', 'type="email"', 'type="address"'], 2, 'Using type="email" enables built-in browser email validation.'],
+      ['Which element defines a single row inside an HTML table?', ['<td>', '<th>', '<tr>', '<row>'], 2, '<tr> stands for table row and holds header (<th>) or data (<td>) cells.']
     ]
   },
   css: {
@@ -847,7 +1039,11 @@ const quizBank = {
       ['Which property changes text color?', ['background', 'font-style', 'color', 'text-size'], 2, 'The color property sets the foreground text color.'],
       ['What does padding control?', ['Space inside an element border', 'Space outside an element', 'Text spelling', 'Page title'], 0, 'Padding is the space between content and border.'],
       ['Which layout system is useful for rows and columns?', ['Alert', 'CSS Grid', 'Prompt', 'Console'], 1, 'CSS Grid is designed for two-dimensional row and column layouts.'],
-      ['Which rule applies styles at a screen-width condition?', ['@media', '@screen', '@width', '@responsive'], 0, 'A media query applies styles based on device or viewport conditions.']
+      ['Which rule applies styles at a screen-width condition?', ['@media', '@screen', '@width', '@responsive'], 0, 'A media query applies styles based on device or viewport conditions.'],
+      ['Which selector targets an element with id="header"?', ['.header', '#header', '*header', 'header:id'], 1, 'An ID selector starts with a hash (#) symbol.'],
+      ['Which property rounds the corners of a box or button?', ['corner-style', 'border-curve', 'border-radius', 'box-round'], 2, 'border-radius curves the corners of an element’s outer border edge.'],
+      ['What does box-sizing: border-box do?', ['Removes all borders', 'Includes padding and border inside the declared width', 'Centers the box automatically', 'Hides overflow text'], 1, 'border-box makes width and height calculations include padding and borders.'],
+      ['Which property adds space between items in a Flex or Grid container?', ['spacing', 'gap', 'indent', 'gutter-width'], 1, 'The gap property sets the spacing between rows and columns in Flex and Grid layouts.']
     ]
   },
   javascript: {
@@ -858,13 +1054,18 @@ const quizBank = {
       ['Which operator checks strict equality?', ['=', '==', '===', '=>'], 2, '=== compares values without type coercion.'],
       ['What does a function help you do?', ['Repeat or reuse a block of instructions', 'Style a heading', 'Create an image file', 'Open a browser tab automatically'], 0, 'Functions group reusable instructions.'],
       ['Which method listens for a click event?', ['querySelector', 'addEventListener', 'textContent', 'getItem'], 1, 'addEventListener attaches a handler for an event.'],
-      ['Which array index is the first item?', ['1', '-1', '0', '2'], 2, 'JavaScript arrays use zero-based indexing.']
+      ['Which array index is the first item?', ['1', '-1', '0', '2'], 2, 'JavaScript arrays use zero-based indexing.'],
+      ['Which method prints messages to the browser developer console?', ['print()', 'console.log()', 'document.write()', 'alert.log()'], 1, 'console.log() outputs debugging messages and values to the console.'],
+      ['Which property updates plain text inside a selected HTML element safely?', ['innerHTML', 'textContent', 'style.text', 'valueHTML'], 1, 'textContent updates text safely without parsing input as HTML markup.'],
+      ['Which property returns the number of items in an array?', ['array.count', 'array.size', 'array.length', 'array.total'], 2, 'The length property returns the total number of elements in an array.'],
+      ['How do you access the name property of a student object?', ['student->name', 'student.name', 'student(name)', 'student::name'], 1, 'Dot notation (object.property) accesses a property value on an object.']
     ]
   }
 };
 
 const activityList = document.getElementById("activity-list");
 const activityView = document.getElementById("activity-view");
+let activeQuizKey = null;
 
 function renderQuizCards() {
   if (!activityList) return;
@@ -887,6 +1088,7 @@ function renderQuizCards() {
 
 function openQuiz(key) {
   if (!activityView) return;
+  activeQuizKey = key;
   const quiz = quizBank[key];
   let answers = {};
   let submitted = false;
@@ -970,8 +1172,6 @@ function openQuiz(key) {
 
     const total = quiz.questions.length;
     const percent = Math.round((score / total) * 100);
-    const scores = quizScores();
-    const existing = scores.findIndex((s) => s.id === key);
     const entry = {
       id: key,
       title: quiz.title,
@@ -982,10 +1182,12 @@ function openQuiz(key) {
       completedAt: new Date().toISOString(),
     };
 
-    if (existing >= 0) scores[existing] = entry;
-    else scores.push(entry);
+    updateActiveUser((u) => {
+      const existing = u.scores.findIndex((s) => s.id === key);
+      if (existing >= 0) u.scores[existing] = entry;
+      else u.scores.push(entry);
+    });
 
-    write(STORE.scores, scores);
     updateDailyStreak();
     submitted = true;
     document.getElementById("submit-quiz-btn").disabled = true;
@@ -1003,12 +1205,6 @@ function openQuiz(key) {
   });
 }
 
-if (activityList) {
-  renderQuizCards();
-  activityView.innerHTML =
-    '<div class="empty-state"><h2>Choose a quiz to begin</h2><p>Complete the HTML, CSS, and JavaScript knowledge checks. Your profile always shows the latest score for each subject.</p></div>';
-}
-
 const AVATARS = ["🚀", "💻", "⚡", "🦊", "🦉", "👾", "🌟", "🧠"];
 
 function getLearnerRank(xp) {
@@ -1019,6 +1215,7 @@ function getLearnerRank(xp) {
 }
 
 function refreshProfile() {
+  const user = getActiveUser();
   const completed = completedLessons();
   const scores = quizScores();
   const totalLessons = Object.values(lessonData).reduce(
@@ -1030,14 +1227,12 @@ function refreshProfile() {
   const attempted = scores.length;
   const xp = calculateXP();
 
-  const name = read(STORE.name, "CODECODE Learner");
-  const avatar = read(STORE.avatar, "🚀");
   const nameEl = document.getElementById("profile-name-display");
   if (!nameEl) return;
 
-  nameEl.textContent = name;
+  nameEl.textContent = user.name;
   const avatarBtn = document.getElementById("avatar-picker-btn");
-  if (avatarBtn) avatarBtn.textContent = avatar;
+  if (avatarBtn) avatarBtn.textContent = user.avatar;
 
   const rankBadge = document.getElementById("learner-rank-badge");
   if (rankBadge) rankBadge.textContent = `${getLearnerRank(xp)} · ${xp} XP`;
@@ -1054,7 +1249,7 @@ function refreshProfile() {
   document.getElementById("progress-label").textContent = percent + "%";
   document.getElementById("progress-fill").style.width = percent + "%";
   document.getElementById("progress-caption").textContent =
-    `You have completed ${totalDone} of ${totalLessons} lessons and attempted ${attempted} of ${totalQuizzes} quizzes.`;
+    `${user.name} has completed ${totalDone} of ${totalLessons} lessons and attempted ${attempted} of ${totalQuizzes} quizzes.`;
 
   const lessonList = document.getElementById("completed-lessons-list");
   if (completed.length) {
@@ -1107,7 +1302,7 @@ function refreshProfile() {
     badges.push([
       "🧠",
       "Triple challenge",
-      "Attempted all three language quizzes.",
+      "Attempted all three 10-question quizzes.",
     ]);
   if (scores.some((s) => s.percent >= 80))
     badges.push(["🏆", "Strong result", "Scored at least 80% on a quiz."]);
@@ -1136,38 +1331,47 @@ function refreshProfile() {
     next.innerHTML = `<p>All lessons are complete. Try the ${languageNames[nextLang]} knowledge check next.</p><a class="btn-primary inline-button" href="quizzes.html">Go to quizzes →</a>`;
   } else {
     next.innerHTML =
-      '<p>Fantastic progress! You have completed all lessons and attempted all three quizzes. Keep practicing in the playground.</p><a class="btn-primary inline-button" href="playground.html">Open playground →</a>';
+      '<p>Fantastic progress! You have completed all lessons and attempted all three quizzes. Keep practicing in Hands-on.</p><a class="btn-primary inline-button" href="playground.html">Open Hands-on →</a>';
   }
 }
 
 document.getElementById("avatar-picker-btn")?.addEventListener("click", () => {
-  const current = read(STORE.avatar, "🚀");
-  const next = AVATARS[(AVATARS.indexOf(current) + 1) % AVATARS.length];
-  write(STORE.avatar, next);
-  refreshProfile();
+  const user = getActiveUser();
+  const next = AVATARS[(AVATARS.indexOf(user.avatar) + 1) % AVATARS.length];
+  updateActiveUser((u) => {
+    u.avatar = next;
+  });
+  refreshAllViews();
 });
 
 const editName = document.getElementById("edit-name-btn");
 if (editName) {
   editName.addEventListener("click", () => {
-    const current = read(STORE.name, "CODECODE Learner");
+    const user = getActiveUser();
     const name = prompt(
       "What name should appear on your learner card?",
-      current,
+      user.name,
     );
     if (name !== null && name.trim()) {
-      write(STORE.name, name.trim().slice(0, 32));
-      refreshProfile();
+      updateActiveUser((u) => {
+        u.name = name.trim().slice(0, 32);
+      });
+      refreshAllViews();
       showToast("Display name updated!");
     }
   });
 }
 
+document
+  .getElementById("switch-user-btn")
+  ?.addEventListener("click", openUserSwitcherModal);
+
 const exportBtn = document.getElementById("export-progress-btn");
 if (exportBtn) {
   exportBtn.addEventListener("click", () => {
+    const user = getActiveUser();
     const data = {
-      studentName: read(STORE.name, "CODECODE Learner"),
+      studentName: user.name,
       xp: calculateXP(),
       exportedAt: new Date().toISOString(),
       completedLessons: completedLessons(),
@@ -1179,7 +1383,7 @@ if (exportBtn) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "codecode-progress.json";
+    a.download = `codecode-${user.name.toLowerCase().replace(/\s+/g, "-")}-progress.json`;
     a.click();
     URL.revokeObjectURL(url);
     document.getElementById("profile-message").textContent =
@@ -1190,18 +1394,55 @@ if (exportBtn) {
 const resetBtn = document.getElementById("reset-progress-btn");
 if (resetBtn) {
   resetBtn.addEventListener("click", () => {
+    const user = getActiveUser();
     if (
       confirm(
-        "Reset completed lessons and quiz results on this browser? This cannot be undone.",
+        `Reset completed lessons and quiz results for ${user.name}? This cannot be undone.`,
       )
     ) {
-      write(STORE.lessons, []);
-      write(STORE.scores, []);
-      refreshProfile();
+      updateActiveUser((u) => {
+        u.lessons = [];
+        u.scores = [];
+      });
+      refreshAllViews();
       document.getElementById("profile-message").textContent =
         "Your learning progress has been reset.";
     }
   });
 }
 
-if (document.getElementById("profile-name-display")) refreshProfile();
+function refreshAllViews() {
+  updateNavUserPill();
+  renderHomeStats();
+
+  if (document.getElementById("lesson-list")) {
+    showModules(selectedLanguage, selectedLessonId);
+    renderLearningOverview();
+  }
+
+  if (activityList) {
+    renderQuizCards();
+    if (activeQuizKey) {
+      openQuiz(activeQuizKey);
+    } else {
+      activityView.innerHTML =
+        '<div class="empty-state"><h2>Choose a quiz to begin</h2><p>Complete the 10-question HTML, CSS, and JavaScript knowledge checks. Your profile always shows the latest score for each subject.</p></div>';
+    }
+  }
+
+  if (document.getElementById("profile-name-display")) {
+    refreshProfile();
+  }
+}
+
+// Automatically update everything if another tab/window switches users or updates progress
+window.addEventListener("storage", (event) => {
+  if (event.key === STORE.users || event.key === STORE.activeUser) {
+    refreshAllViews();
+  } else if (event.key === STORE.theme) {
+    applyTheme(getPreferredTheme());
+  }
+});
+
+// Initialize all active page views on load
+refreshAllViews();
