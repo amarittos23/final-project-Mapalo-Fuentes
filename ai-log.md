@@ -114,17 +114,25 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:** I learned how to derive dynamic achievement badges from existing localStorage records without needing separate storage keys, and how to use Array.prototype.some() to check if any quiz score meets a threshold.
 
 ## Entry 10: [11/27/2026]
-- **User story:** US1 — Explore the learning homepage; US2 — Move between learning areas; US8 — Choose a comfortable display mode.
-- **What I asked:** I asked ChatGPT to make CODECODE more interactive and visually engaging using `#0B1026`, `#1F4BFF`, `#00E5FF`, and `#F5F6FA`, and to revise the user stories, acceptance criteria, AI log, and README to reflect the improvements.
-- **What the AI suggested:** A shared visual design system, a stronger homepage with direct links to the main learning areas, responsive cards and controls, and a light/dark display-mode preference saved in the browser.
-- **What I changed or rejected, and why:** The updated project keeps the original CODECODE name, pages, lesson content, quiz, challenge, profile, and browser-based progress approach. I added a new display-mode story and matching test criteria instead of claiming that features such as accounts or cross-device syncing exist.
-- **How I tested it:** The files have been updated, but browser testing has not yet been completed. Before marking this entry as finished, open `index.html`, test the navigation and theme toggle on each page, reload to check theme persistence, and check the layout at desktop and mobile widths. Record the actual pass/fail results here after testing.
-- **What I learned:** A shared CSS variable system makes it easier to keep multiple pages visually consistent. Browser `localStorage` can remember a theme choice between pages, but it does not provide account-based or cross-device synchronization.
+- **User story:** Feature 1 — Homepage and Navigation; Feature 10 — Display Mode and Accessibility.
+- **What I asked:** I asked ChatGPT to improve CODECODE's design and make the website more interactive using the colors `#0B1026`, `#1F4BFF`, `#00E5FF`, and `#F5F6FA`. I also asked for improvements to the homepage, navigation, and display mode.
+- **What the AI suggested:** A shared visual design system, improved homepage layout, responsive navigation, and a Light/Dark Mode preference saved in browser storage.
+- **What I changed or rejected, and why:** I kept the original CODECODE pages, lessons, quizzes, challenges, and profile features. I added the display mode feature while keeping the existing browser-based progress system.
+- **How I tested it:** I checked the updated files. Browser testing had not yet been completed at this stage.
+- **What I learned:** CSS variables help maintain consistent colors and styles across multiple pages. Browser localStorage can save theme preferences between sessions.
 
 ## Entry 11: [12/03/2026]
-- **User story:** US8 — Display mode toggle; US9 — Live playground console, lesson-to-playground bridge, and gamified progress tracking.
-- **What I asked:** I asked to audit the existing CODECODE files, fix broken markup and encoding issues, wire up a working Light/Dark mode toggle, make the lessons and playground more interactive, and update the documentation to match.
-- **What the AI suggested:** Implementing a CSS custom-property theme system (`[data-theme="dark"]` and `[data-theme="light"]`) with system-preference fallback and zero-flash startup script; adding a `postMessage` virtual console drawer, auto-run toggle, `Ctrl+Enter`/`Tab` shortcuts, and Desktop/Mobile viewport switcher to the playground; bridging lessons directly to the playground via URL query parameters (`?lesson=`); adding XP, daily streak tracking, and an avatar selector on the profile; and fixing several existing bugs.
-- **What I changed or rejected, and why:** I accepted the unified CSS variables, theme toggle, console bridge, and bug fixes, and verified how `escapeHTML` handles special characters so the script parses cleanly in VS Code without syntax warnings.
-- **How I tested it:** Opened each page in the browser, toggled between Light and Dark mode, and refreshed to confirm persistence. Launched a lesson snippet directly into the playground, tested `console.log()` and runtime error reporting in the virtual console, submitted a quiz to confirm the answer explanation displays instead of `undefined`, and checked responsive wrapping on narrow widths.
-- **What I learned:** How to prevent theme flicker on page load with an inline `<head>` script, forward `console.log` and `window.onerror` events from a sandboxed `iframe` using `postMessage`.
+- **User story:** Feature 3 — Hands-on Coding Playground; Feature 4 — Lesson-to-Playground Integration; Feature 7 — Student Profile and Progress Tracking; Feature 10 — Display Mode and Accessibility.
+- **What I asked:** I asked ChatGPT to review the CODECODE files, fix broken markup and encoding issues, improve the Light/Dark Mode toggle, make the lessons and playground more interactive, and update the project documentation.
+- **What the AI suggested:** A shared CSS theme system, a virtual JavaScript console, an auto-run option, keyboard shortcuts, Desktop/Mobile preview controls, lesson-to-playground integration through URL parameters, and improvements to XP, daily streaks, and avatar selection.
+- **What I changed or rejected, and why:** I accepted the theme system, console integration, lesson-to-playground feature, and suggested bug fixes. I also checked how `escapeHTML` handles special characters to avoid JavaScript syntax problems.
+- **How I tested it:** I opened the pages in the browser, switched between Light and Dark Mode, and refreshed to check theme persistence. I also tested opening lesson code in the playground, JavaScript console output, runtime error reporting, quiz explanations, and responsive layouts.
+- **What I learned:** I learned how CSS variables maintain consistent themes, how URL parameters transfer lesson information, and how `postMessage` communicates between a sandboxed iframe and its parent page.
+
+## Entry 12: [12/07/2026]
+- **User story:** All CODECODE features — Homepage and Navigation, Structured Learning Modules, Hands-on Coding Playground, Lesson-to-Playground Integration, Quizzes and Coding Challenges, Quiz Score Management, Student Profile and Progress Tracking, Learner Profile Customization, Progress Saving and Export, and Display Mode and Accessibility.
+- **What I asked:** I asked ChatGPT to review and organize the CODECODE user stories and acceptance criteria so they would follow the same structure and feature descriptions throughout the project documentation.
+- **What the AI suggested:** Organizing the requirements into ten features, with three user stories per feature and corresponding acceptance criteria.
+- **What I changed or rejected, and why:** I used the same feature names and descriptions across the User Stories, Acceptance Criteria, README, and AI Log to maintain consistency. I kept the existing project functionality and did not add unsupported features.
+- **How I tested it:** I reviewed the documentation to check whether the feature names, user stories, and acceptance criteria matched across the files. Website functionality still needs to be tested against the final acceptance criteria.
+- **What I learned:** I learned that consistent documentation makes it easier to understand project requirements, track development progress, and test whether each feature works as expected.
