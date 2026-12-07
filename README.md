@@ -3,14 +3,13 @@
 
 ## Problem
 
-Many first-year BSIT students struggle to understand basic programming concepts, especially those without prior coding experience or who graduated from non-ICT Senior High School strands such as HUMSS, ABM, STEM, and GAS. Traditional learning methods can make programming intimidating because of complex technical terms, difficult examples, and the need to install programming software. As a result, beginners may lose confidence and struggle to keep up with their IT subjects.
+Many first-year BSIT students experienced hard time to understand basic programming concepts, especially those without prior coding experience or who graduated from non-ICT Senior High School strands such as HUMSS, ABM, STEM, and GAS. Traditional learning methods can make programming intimidating because of complex technical terms, difficult examples, and the need to install programming software. As a result, beginners may lose confidence and struggle to keep up with their IT subjects.
 
 ## Target Users
 
 - First-year BSIT students.
 - Beginners with little or no programming experience.
-- Students from non-ICT Senior High School strands.
-- Students who want to improve their HTML, CSS, and JavaScript skills.
+
 
 ## Solution
 
@@ -21,7 +20,7 @@ It also offers interactive quizzes, instant feedback, and a progress-tracking sy
 ## Main Feature
 
 1. Interactive Learning Modules – 24 structured lessons covering HTML, CSS, and JavaScript, with beginner-friendly explanations, code examples, and practice tasks.
-2. Hands-on Code Playground – Allows students to write, edit, and run code with an automatic live preview, console output, and desktop/mobile viewing options.
+2. Hands-on Coding – Allows students to write, edit, and run code with an automatic live preview, console output, and desktop/mobile viewing options.
 3. Quizzes and Coding Challenges – Provides 10-question subject-based quizzes with instant feedback, explanations, and score tracking.
 4. Student Profile and Progress Tracking – Tracks completed lessons, quiz scores, XP, learning streaks, achievements, and overall progress.
 5. Progress Export – Allows learners to download a JSON backup of their learning progress.
@@ -42,4 +41,4 @@ It also offers interactive quizzes, instant feedback, and a progress-tracking sy
 
 ## Live Link
 
-- GitHub Pages / Live Website: [Insert your deployed CODECODE website link here]
+- GitHub Pages / Live Website: https://amarittos23.github.io/final-project-Mapalo-Fuentes/
