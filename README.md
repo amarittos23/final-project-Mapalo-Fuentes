@@ -1,5 +1,5 @@
 # CODECODE
-### Code It, One line at a time.
+### Code IT, Your first steps.
 
 ## Problem
 
@@ -17,7 +17,7 @@ CODECODE is a beginner-friendly and interactive web-based learning platform desi
 
 It also offers interactive quizzes, instant feedback, and a progress-tracking system to help learners monitor their improvements and build confidence in programming.
 
-## Main Feature
+## Main Features
 
 1. Interactive Learning Modules – 24 structured lessons covering HTML, CSS, and JavaScript, with beginner-friendly explanations, code examples, and practice tasks.
 2. Hands-on Coding – Allows students to write, edit, and run code with an automatic live preview, console output, and desktop/mobile viewing options.
