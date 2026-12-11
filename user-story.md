@@ -1,4 +1,4 @@
-# Acceptance Criteria
+# Acceptance criteria
 
 ### Feature: Homepage and Navigation
 
