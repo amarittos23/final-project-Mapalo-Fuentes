@@ -1,171 +1,121 @@
-# Acceptance criteria
-
-### Feature: Homepage and Navigation
-
+## CODECODE – User Stories
+Feature 1: Homepage and Navigation
 US1: View Homepage
 
-- AC1.1: The homepage must display the CODECODE name and tagline.
-- AC1.2: The homepage must provide an introduction explaining the purpose of the platform.
+As a student, I want to view the CODECODE homepage so that I can understand the platform's purpose and available learning features.
 
 US2: View Learning Statistics
 
-- AC2.1: The homepage must display the student's completed lessons, XP, and daily streak.
-- AC2.2: The displayed statistics must update when the student completes learning activities.
+As a student, I want to view my completed lessons, XP, and daily streak on the homepage so that I can monitor my learning progress.
 
 US3: Navigate Website Pages
 
-- AC3.1: The navigation menu must provide links to Home, Lessons, Playground, Quizzes, and Profile.
-- AC3.2: Selecting a navigation link must open the corresponding page.
-
-### Feature: Structured Learning Modules
-
+As a student, I want to navigate between Home, Lessons, Playground, Quizzes, and Profile so that I can access the different features of the platform.
+Feature 2: Structured Learning Modules
 US1: Select Learning Subjects
 
-- AC1.1: The lessons page must provide HTML, CSS, and JavaScript subject selections.
-- AC1.2: Selecting a subject must display its corresponding lessons.
+As a student, I want to select HTML, CSS, or JavaScript so that I can access lessons based on my chosen subject.
 
 US2: Access Organized Lessons
 
-- AC2.1: Each subject must contain eight lessons arranged in a structured sequence.
-- AC2.2: Students must be able to navigate between available lessons.
+As a student, I want to access eight sequentially organized lessons for each subject so that I can follow a structured learning process.
 
 US3: Understand Lesson Content
 
-- AC3.1: Each lesson must provide a plain-language explanation and code example.
-- AC3.2: Each lesson must include an analogy, code notes, and a small practice task.
-
-### Feature: Hands-on Coding Playground
-
+As a student, I want each lesson to provide explanations, code examples, analogies, code notes, and practice tasks so that I can understand and apply programming concepts.
+Feature 3: Hands-on Coding Playground
 US1: Select Starter Examples
 
-- AC1.1: The playground must provide HTML, CSS, and JavaScript starter examples.
-- AC1.2: Selecting a starter example must automatically load its code into the editor.
+As a student, I want to select HTML, CSS, and JavaScript starter examples so that I can begin coding using predefined examples.
 
 US2: Edit and Run Code
 
-- AC2.1: The playground must allow students to modify the code in the editor.
-- AC2.2: Clicking Run must update the live preview with the modified code.
+As a student, I want to edit code and run it in the playground so that I can see the output of my modifications.
 
 US3: Use Playground Tools
 
-- AC3.1: The playground must provide Reset, Desktop/Mobile viewport controls, and a Console panel.
-- AC3.2: The Console panel must display JavaScript output and runtime errors.
-
-### Feature: Lesson-to-Playground Integration
-
+As a student, I want to use reset controls, desktop and mobile viewports, and a console panel so that I can manage and monitor my coding activities.
+Feature 4: Lesson-to-Playground Integration
 US1: Open Lesson Examples
 
-- AC1.1: Lessons with code examples must provide an option to open the example in the playground.
-- AC1.2: Selecting the option must redirect the student to the playground.
+As a student, I want to open lesson code examples directly in the playground so that I can practice the concepts introduced in each lesson.
 
 US2: Load Selected Lesson Code
 
-- AC2.1: The playground must receive the selected lesson information through a URL parameter.
-- AC2.2: The corresponding lesson code must automatically appear in the editor.
+As a student, I want the playground to automatically load the selected lesson's code through a URL parameter so that I can continue practicing without manually copying the code.
 
 US3: Modify Lesson Examples
 
-- AC3.1: The student must be able to edit the loaded lesson code.
-- AC3.2: Clicking Run must display the modified code's output in the live preview.
-
-### Feature: Quizzes and Coding Challenges
-
+As a student, I want to modify and run lesson examples in the playground so that I can experiment with the code and view the resulting output.
+Feature 5: Quizzes and Coding Challenges
 US1: Answer Subject Quizzes
 
-- AC1.1: The quiz page must provide separate HTML, CSS, and JavaScript quizzes.
-- AC1.2: Each subject quiz must contain ten multiple-choice questions.
+As a student, I want to take separate HTML, CSS, and JavaScript quizzes containing ten multiple-choice questions each so that I can assess my understanding of each subject.
 
 US2: Receive Quiz Results
 
-- AC2.1: The system must calculate and display the student's quiz score after submission.
-- AC2.2: The system must provide explanations for correct and incorrect answers.
+As a student, I want to receive my quiz score and explanations after submitting my answers so that I can identify correct and incorrect responses.
 
 US3: Complete Coding Challenges
 
-- AC3.1: The quiz section must provide coding challenges related to frontend development.
-- AC3.2: Each challenge must display instructions and feedback about the student's result.
-
-### Feature: Quiz Score Management
-
+As a student, I want to complete frontend development coding challenges and receive feedback so that I can evaluate my practical coding skills.
+Feature 6: Quiz Score Management
 US1: Save Latest Quiz Scores
 
-- AC1.1: The system must save the latest quiz score for each subject.
-- AC1.2: The profile page must display the latest HTML, CSS, and JavaScript scores.
+As a student, I want my latest quiz score for each subject to be saved so that I can review my assessment results on my profile.
 
 US2: Replace Previous Scores
 
-- AC2.1: Retaking a subject quiz must replace the previously saved score for that subject.
-- AC2.2: The profile must display the newly recorded score.
+As a student, I want my latest quiz attempt to replace my previous score for the same subject so that my profile displays my most recent result.
 
 US3: Preserve Other Subject Scores
 
-- AC3.1: Retaking the HTML quiz must not change the saved CSS and JavaScript scores.
-- AC3.2: Retaking the CSS or JavaScript quiz must not change the scores of the other subjects.
-
-### Feature: Student Profile and Progress Tracking
-
+As a student, I want my quiz attempts to update only the selected subject's score so that my other subject scores remain unchanged.
+Feature 7: Student Profile and Progress Tracking
 US1: View Completed Lessons
 
-- AC1.1: The profile page must display the number of completed lessons.
-- AC1.2: The system must update the completed lesson count when a lesson is marked complete.
+As a student, I want to view the number of completed lessons on my profile so that I can track my learning progress.
 
 US2: View Learning Records
 
-- AC2.1: The profile must display the student's XP, daily streak, and latest quiz scores.
-- AC2.2: The profile must display earned achievements and badges.
+As a student, I want to view my XP, daily streak, latest quiz scores, achievements, and badges so that I can monitor my learning records.
 
 US3: View Suggested Activities
 
-- AC3.1: The profile must provide a suggested next learning activity.
-- AC3.2: Selecting the suggested activity must direct the student to the corresponding section.
-
-### Feature: Learner Profile Customization
-
+As a student, I want to receive suggested learning activities on my profile so that I can identify and access my next learning task.
+Feature 8: Learner Profile Customization
 US1: Edit Display Name
 
-- AC1.1: The profile page must allow students to enter and edit their display name.
-- AC1.2: The system must save and display the updated name.
+As a student, I want to enter and update my display name so that my profile reflects my preferred name.
 
 US2: Select Avatar
 
-- AC2.1: The profile page must provide available avatar options.
-- AC2.2: Selecting an avatar must update the profile picture and save the selection.
+As a student, I want to choose from available avatars so that I can customize my profile picture.
 
 US3: Switch Learner Profiles
 
-- AC3.1: The system must provide an option to switch between saved learner profiles.
-- AC3.2: Selecting another learner must display that learner's saved information and progress.
-
-### Feature: Progress Saving and Export
-
+As a student, I want to switch between saved learner profiles so that I can access the individual learning records and progress of different learners.
+Feature 9: Progress Saving and Export
 US1: Save Learning Progress
 
-- AC1.1: The system must save completed lessons and quiz results in browser localStorage.
-- AC1.2: The system must save profile information and learning progress.
+As a student, I want my completed lessons, quiz results, profile information, and learning progress to be saved in browser localStorage so that my records are retained.
 
 US2: Restore Saved Progress
 
-- AC2.1: The system must retrieve saved learner information when CODECODE is reopened in the same browser.
-- AC2.2: Previously saved lessons, scores, and profile settings must be restored.
+As a student, I want my previously saved profile information and learning progress to be restored when I reopen CODECODE in the same browser so that I can continue from where I left off.
 
 US3: Export Progress Report
 
-- AC3.1: The profile page must provide an option to export a progress report.
-- AC3.2: The exported JSON file must include the display name, completed lessons, quiz scores, and achievements.
-
-### Feature: Display Mode and Accessibility
-
+As a student, I want to export my learning progress as a JSON file so that I can keep a copy of my display name, completed lessons, quiz scores, and achievements.
+Feature 10: Display Mode and Accessibility
 US1: Switch Display Mode
 
-- AC1.1: The website must provide Light Mode and Dark Mode options.
-- AC1.2: Selecting a mode must update the website's colors and appearance.
+As a student, I want to switch between Light Mode and Dark Mode so that I can choose my preferred website appearance.
 
 US2: Save Display Preference
 
-- AC2.1: The system must save the selected display mode in browser storage.
-- AC2.2: The selected theme must remain active when navigating between pages or refreshing the browser.
+As a student, I want my selected display mode to be saved in browser storage so that my preferred theme remains active when navigating between pages or refreshing the website.
 
 US3: Support Different Devices and Keyboard Navigation
 
-- AC3.1: The website must adjust its layout for desktop, tablet, and mobile screens without unwanted overlapping.
-- AC3.2: Buttons, links, inputs, tabs, and quiz options must support keyboard navigation with visible focus indicators.
+As a student, I want CODECODE to support desktop, tablet, and mobile screen sizes and provide keyboard-accessible navigation with visible focus indicators so that I can access the platform across different devices and navigate its features using a keyboard.
